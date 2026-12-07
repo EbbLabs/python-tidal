@@ -24,6 +24,8 @@ v0.9.0
 * Parsed `Track` flags (`pay_to_stream`, `premium_streaming_only`, `editable`, `upload`, `spotlighted`) are now `False` instead of `None` when TIDAL omits them, and `url` is an empty string - tehkillerbee_
 * Bugfix: `load_oauth_session` accepts `expiry_time` as an ISO 8601 string. Applications that store it as text (e.g. High Tide) would otherwise fail on every request, now that the expiry time is checked before each request - Petru101_
 * Bugfix: DASH stream URLs now follow the manifest's `SegmentTimeline` (each `S` is `r + 1` segments). Short tracks no longer get a segment that does not exist (HTTP 400), and timelines with several repeated elements no longer lose segments - niraami_
+* Bugfix: Tracks and albums with a null `mediaMetadata` no longer fail to parse, so one such item no longer stops a whole playlist from loading - Petru101_
+* Added `HorizontalListWithContext.header`: the item a home row like "Because you listened to" is based on, e.g. the album. `None` when the row has no header - Petru101_
 
 v0.8.11
 --------
