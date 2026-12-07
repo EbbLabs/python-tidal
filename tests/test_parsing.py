@@ -237,8 +237,8 @@ def test_dash_urls_list_each_segment_of_the_timeline(timeline, numbers):
     assert urls == ["https://cdn/0.mp4?token=t"] + [
         f"https://cdn/{number}.mp4?token=t" for number in numbers
     ]
-    
-    
+
+
 def test_available_track_with_null_media_metadata(session):
     track = session.track().parse_track(
         track_json(allowStreaming=True, streamReady=True, mediaMetadata=None)
