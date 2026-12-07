@@ -9,6 +9,7 @@ v0.9.0
 * Added support for python 3.14 - tehkillerbee_
 * Removed unused runtime dependency `pyaes` - tehkillerbee_
 * Removed runtime dependency `typing-extensions`, no longer needed with python 3.11+ - tehkillerbee_
+* Removed unused runtime dependency `ratelimit` - C0rn3j_
 * Bugfix: Keep the rotated refresh token returned by TIDAL in `token_refresh`, previously users were logged out after a few days - tehkillerbee_
 * Bugfix: Serialize concurrent access token refreshes, so parallel requests no longer refresh with an already invalidated refresh token - tehkillerbee_
 * Bugfix: Refresh the access token shortly before it expires, instead of relying on the wording of the expired-token error - tehkillerbee_
@@ -26,6 +27,8 @@ v0.9.0
 * Bugfix: DASH stream URLs now follow the manifest's `SegmentTimeline` (each `S` is `r + 1` segments). Short tracks no longer get a segment that does not exist (HTTP 400), and timelines with several repeated elements no longer lose segments - niraami_
 * Bugfix: Tracks and albums with a null `mediaMetadata` no longer fail to parse, so one such item no longer stops a whole playlist from loading - Petru101_
 * Added `HorizontalListWithContext.header`: the item a home row like "Because you listened to" is based on, e.g. the album. `None` when the row has no header - Petru101_
+* Bugfix: `playlists()` and `playlist_folders()` use cursor-based pagination, so all pages are returned instead of the first 50 results repeatedly. Both take an optional `cursor` argument - rattboi_
+* Added a nix flake with a development shell - rattboi_
 
 v0.8.11
 --------
@@ -330,3 +333,4 @@ v0.6.2
 .. _rafrombrc: https://github.com/rafrombrc
 .. _Petru101: https://github.com/Petru101
 .. _niraami: https://github.com/niraami
+.. _rattboi: https://github.com/rattboi
