@@ -563,6 +563,8 @@ class UserPlaylist(Playlist):
         # Generate list of track indices of tracks found in the list of media_ids.
         track_ids = [str(track.id) for track in self.tracks()]
         matching_indices = [i for i, item in enumerate(track_ids) if item in media_ids]
+        if not matching_indices:
+            return False
         return self.remove_by_indices(matching_indices)
 
     def add(
