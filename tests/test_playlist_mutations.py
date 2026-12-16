@@ -26,21 +26,53 @@ def make_playlist(track_ids):
     playlist.tracks = mock.Mock(
         return_value=[SimpleNamespace(id=track_id) for track_id in track_ids]
     )
-    playlist.remove_by_indices = mock.Mock(return_value=True)
     return playlist
 
 
 def test_delete_by_id_unknown_id_returns_false_without_remove_call():
     playlist = make_playlist([101, 102])
+    playlist.remove_by_indices = mock.Mock(return_value=True)
 
     assert playlist.delete_by_id(["999"]) is False
 
     playlist.remove_by_indices.assert_not_called()
 
 
+def test_delete_by_id_no_match_sends_no_delete_request():
+    playlist = make_playlist([101, 102])
+    playlist.request = mock.Mock()
+    playlist.request.request.return_value = mock.Mock(ok=True, headers={"etag": "etag"})
+    playlist.request.map_json.return_value = None
+
+    result = playlist.delete_by_id(["999"])
+
+    methods = [call.args[0] for call in playlist.request.request.call_args_list]
+    assert "DELETE" not in methods
+    assert result is False
+
+
 def test_delete_by_id_known_id_removes_matching_index():
     playlist = make_playlist([101, 102, 103])
+    playlist.remove_by_indices = mock.Mock(return_value=True)
 
     assert playlist.delete_by_id(["102"]) is True
 
     playlist.remove_by_indices.assert_called_once_with([1])
+
+
+def test_delete_by_id_mixed_match_and_miss_removes_matching_index():
+    playlist = make_playlist([101, 102, 103])
+    playlist.remove_by_indices = mock.Mock(return_value=True)
+
+    assert playlist.delete_by_id(["999", "102"]) is True
+
+    playlist.remove_by_indices.assert_called_once_with([1])
+
+
+def test_delete_by_id_duplicate_track_removes_all_matching_indices():
+    playlist = make_playlist([101, 102, 101])
+    playlist.remove_by_indices = mock.Mock(return_value=True)
+
+    assert playlist.delete_by_id(["101"]) is True
+
+    playlist.remove_by_indices.assert_called_once_with([0, 2])
